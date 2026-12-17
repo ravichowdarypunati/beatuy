@@ -1,0 +1,22 @@
+databases:
+  - name: beauty-parlour-db
+    plan: free
+
+services:
+  - type: web
+    name: glow-beauty-studio
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn beauty_parlour.wsgi:application
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: beauty-parlour-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: 3.13.11
