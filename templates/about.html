@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us | Glow Beauty Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><span class="eyebrow">About Us</span><h1>Where beauty meets <em>calm</em></h1></div></section>
+
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="about-visual">
+          <canvas id="gem-canvas" aria-hidden="true"></canvas>
+          <img class="about-img tilt" data-tilt src="{% static 'images/about.jpg' %}" alt="Glow Beauty Studio treatment room">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title">Welcome to <em>Glow</em></h2>
+        <p class="lead-soft">Welcome to Glow Beauty Studio. We provide premium beauty services with experienced professionals, quality products, and personalized care. Our mission is to make every customer feel confident and beautiful.</p>
+        <div class="row g-3 stats">
+          <div class="col-4"><b data-count="8">0</b><span>Years of care</span></div>
+          <div class="col-4"><b data-count="5000">0</b><span>Happy clients</span></div>
+          <div class="col-4"><b data-count="15">0</b><span>Experts</span></div>
+        </div>
+        <a href="{% url 'book' %}" class="btn btn-glow mt-4 magnetic">Book Your Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="text-center mb-5"><span class="eyebrow">Why Choose Us?</span><h2 class="section-title light">The Glow <em>difference</em></h2></div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-6 why-col"><div class="why-card tilt" data-tilt><i class="fa-solid fa-user-graduate"></i><h5>Experienced Professionals</h5><p>Certified experts with years of craft.</p></div></div>
+      <div class="col-6 why-col"><div class="why-card tilt" data-tilt><i class="fa-solid fa-gem"></i><h5>Premium Products</h5><p>Only trusted, skin-safe brands.</p></div></div>
+      <div class="col-6 why-col"><div class="why-card tilt" data-tilt><i class="fa-solid fa-indian-rupee-sign"></i><h5>Affordable Pricing</h5><p>Luxury that respects your budget.</p></div></div>
+      <div class="col-6 why-col"><div class="why-card tilt" data-tilt><i class="fa-solid fa-hand-sparkles"></i><h5>Hygienic Environment</h5><p>Sterilised tools, spotless spaces.</p></div></div>
+      <div class="col-12 why-col"><div class="why-card tilt" data-tilt><i class="fa-solid fa-heart"></i><h5>Customer Satisfaction</h5><p>Your smile is our success.</p></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{% static 'js/gem3d.js' %}"></script>
+{% endblock %}

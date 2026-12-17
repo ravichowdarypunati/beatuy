@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Book Appointment | Glow Beauty Studio{% endblock %}
+{% block body_class %}page-booking{% endblock %}
+
+{% block content %}
+<section class="booking-wrap">
+  <div class="booking-card">
+    <div class="booking-form-side">
+      <a class="back-link" href="{% url 'home' %}"><i class="fa-solid fa-arrow-left"></i> Back to Homepage</a>
+      <h1>Book An <em>Appointment</em></h1>
+
+      <!-- 3-step progress, filled in by JS as you complete the form -->
+      <div class="stepper" id="stepper">
+        <div class="step active" data-step="1"><i></i><span>Service</span></div>
+        <div class="step" data-step="2"><i></i><span>Details</span></div>
+        <div class="step" data-step="3"><i></i><span>Confirm</span></div>
+      </div>
+
+      {% if form.non_field_errors %}
+      <div class="form-alert">{% for e in form.non_field_errors %}<div><i class="fa-solid fa-circle-exclamation"></i> {{ e }}</div>{% endfor %}</div>
+      {% endif %}
+
+      <form method="post" id="booking-form" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="{{ form.service.id_for_label }}">Select Beauty Service</label>
+          {{ form.service }}
+          {% for e in form.service.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          <div class="price-pill" id="price-pill" hidden><i class="fa-solid fa-tag"></i> <span id="price-text"></span></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="{{ form.booking_date.id_for_label }}">Booking Date</label>
+            {{ form.booking_date }}
+            {% for e in form.booking_date.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label>Booking Time</label>
+            <input type="hidden" name="booking_time" id="id_booking_time" value="{{ form.booking_time.value|default:'' }}">
+            <div class="slot-hint" id="slot-hint">Choose a service and date to see free slots</div>
+            {% for e in form.booking_time.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+        </div>
+        <div class="slot-grid" id="slot-grid"></div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-12">
+            <label for="{{ form.customer_name.id_for_label }}">Customer Name</label>
+            {{ form.customer_name }}
+            {% for e in form.customer_name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.mobile_number.id_for_label }}">Mobile Number</label>
+            {{ form.mobile_number }}
+            {% for e in form.mobile_number.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.email.id_for_label }}">Email Address</label>
+            {{ form.email }}
+            {% for e in form.email.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-glow btn-lg w-100 mt-4 magnetic" id="submit-btn">Submit Booking <i class="fa-solid fa-wand-magic-sparkles ms-1"></i></button>
+      </form>
+    </div>
+
+    <div class="booking-photo-side">
+      <img src="{% static 'images/booking.jpg' %}" alt="Beauty treatment at Glow Beauty Studio">
+      <div class="photo-glass">
+        <i class="fa-solid fa-spa"></i>
+        <p>Your Beauty, Our Passion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.GLOW = {
+    slotsUrl: "{% url 'available_slots' %}",
+    prices: { {% for s in services %}"{{ s.id }}": "{{ s.price_display }}"{% if not forloop.last %},{% endif %}{% endfor %} },
+    selectedTime: "{{ form.booking_time.value|default:'' }}"
+  };
+</script>
+<script src="{% static 'js/booking.js' %}"></script>
+{% endblock %}

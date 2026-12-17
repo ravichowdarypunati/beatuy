@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Services | Glow Beauty Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><span class="eyebrow">Beauty Services</span><h1>Find your <em>treatment</em></h1></div></section>
+<section class="section section-cream pt-5">
+  <div class="container">
+    <form class="search-bar mb-5" method="get" action="{% url 'services' %}">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" name="q" value="{{ q }}" placeholder="Search facial, hair, bridal, nails..." aria-label="Search services">
+      <button class="btn btn-glow btn-sm" type="submit">Search</button>
+    </form>
+    <div class="row g-4">
+      {% for s in services %}{% include '_service_card.html' %}{% empty %}
+      <div class="col-12 text-center py-5"><i class="fa-regular fa-face-sad-tear fa-2x mb-3 text-gold"></i><p>No services match "{{ q }}". <a href="{% url 'services' %}">Show all</a></p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<div class="row g-4 align-items-stretch">
+  <div class="col-lg-5 reveal">
+    <div class="contact-info h-100">
+      <div class="ci"><i class="fa-solid fa-location-dot"></i><div><h6>Salon Address</h6><p>{{ studio.address }}</p></div></div>
+      <div class="ci"><i class="fa-solid fa-phone"></i><div><h6>Contact Number</h6><p>{{ studio.phone }}</p></div></div>
+      <div class="ci"><i class="fa-solid fa-envelope"></i><div><h6>Email Address</h6><p>{{ studio.email }}</p></div></div>
+      <div class="ci"><i class="fa-solid fa-clock"></i><div><h6>Working Hours</h6><p>{{ studio.hours }}</p></div></div>
+    </div>
+  </div>
+  <div class="col-lg-7 reveal">
+    <form method="post" action="{% url 'contact' %}" class="glass-form h-100" novalidate>
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">{{ contact_form.name }}{% for e in contact_form.name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+        <div class="col-md-6">{{ contact_form.email }}{% for e in contact_form.email.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+        <div class="col-12">{{ contact_form.message }}{% for e in contact_form.message.errors %}<div class="field-error">{{ e }}</div>{% endfor %}</div>
+        <div class="col-12"><button class="btn btn-glow magnetic" type="submit">Send Message <i class="fa-solid fa-paper-plane ms-1"></i></button></div>
+      </div>
+    </form>
+  </div>
+</div>

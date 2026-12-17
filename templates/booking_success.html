@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Booking Confirmed | Glow Beauty Studio{% endblock %}
+{% block body_class %}page-success{% endblock %}
+
+{% block content %}
+<section class="success-wrap">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="success-card tilt" data-tilt>
+    <div class="check-ring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27 l8 8 l16 -17"/></svg></div>
+    <h1>Booking <em>Confirmed</em></h1>
+    <p class="congrats">Congratulations! Your appointment has been booked successfully.</p>
+
+    <dl class="detail-list">
+      <div><dt>Customer Name</dt><dd>{{ appt.customer_name }}</dd></div>
+      <div><dt>Selected Service</dt><dd>{{ appt.service.service_name }}</dd></div>
+      <div><dt>Booking Date</dt><dd>{{ appt.booking_date|date:"l, d F Y" }}</dd></div>
+      <div><dt>Booking Time</dt><dd>{{ appt.booking_time|time:"h:i A" }}</dd></div>
+      <div><dt>Starting Price</dt><dd>&#8377;{{ appt.service.price_display }}</dd></div>
+      <div class="ref"><dt>Booking Reference ID</dt><dd>{{ appt.booking_reference }}</dd></div>
+    </dl>
+
+    <p class="small-note"><i class="fa-regular fa-envelope"></i> A confirmation email has been sent to {{ appt.email }}.</p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center">
+      <a class="btn btn-outline-glow magnetic" href="{% url 'history' %}?mobile_number={{ appt.mobile_number }}">Manage Booking</a>
+      <a class="btn btn-glow magnetic" href="{% url 'home' %}">Back to Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>window.GLOW_CONFETTI = true;</script>
+{% endblock %}

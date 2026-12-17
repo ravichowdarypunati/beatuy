@@ -1,0 +1,20 @@
+{% load static %}
+<!-- One reusable, 3D-tilting service card. Used on Home and Services pages. -->
+<div class="col-sm-6 col-lg-4">
+  <article class="service-card tilt" data-tilt>
+    <div class="sc-img">
+      {% if s.image %}
+        <img src="{{ s.image.url }}" alt="{{ s.service_name }}" loading="lazy">
+      {% else %}
+        <div class="sc-noimg"><i class="fa-solid fa-spa"></i></div>
+      {% endif %}
+      <span class="sc-price">&#8377;{{ s.price_display }} onwards</span>
+    </div>
+    <div class="sc-body">
+      <h3>{{ s.service_name }}</h3>
+      <p>{{ s.description }}</p>
+      <a class="btn btn-glow w-100 magnetic" href="{% url 'book' %}?service={{ s.id }}">Book Now <i class="fa-solid fa-arrow-right ms-1"></i></a>
+    </div>
+    <span class="tilt-shine"></span>
+  </article>
+</div>

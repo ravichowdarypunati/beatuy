@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Gallery | Glow Beauty Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><span class="eyebrow">Gallery</span><h1>A glimpse of the <em>glow</em></h1></div></section>
+<section class="section pt-5">
+  <div class="container">
+    <div class="gallery">
+      <figure class="g-item g1 tilt" data-tilt><img src="{% static 'images/gallery1.jpg' %}" alt="Salon interior"><figcaption>Salon Interiors</figcaption></figure>
+      <figure class="g-item g2 tilt" data-tilt><img src="{% static 'images/gallery2.jpg' %}" alt="Hair styling"><figcaption>Hair Styling</figcaption></figure>
+      <figure class="g-item g3 tilt" data-tilt><img src="{% static 'images/gallery3.jpg' %}" alt="Facial treatment"><figcaption>Facial Treatments</figcaption></figure>
+      <figure class="g-item g4 tilt" data-tilt><img src="{% static 'images/gallery4.jpg' %}" alt="Bridal makeup"><figcaption>Bridal Makeup</figcaption></figure>
+      <figure class="g-item g5 tilt" data-tilt><img src="{% static 'images/gallery5.jpg' %}" alt="Nail art"><figcaption>Nail Art</figcaption></figure>
+      <figure class="g-item g6 tilt" data-tilt><img src="{% static 'images/gallery6.jpg' %}" alt="Beauty professionals"><figcaption>Our Professionals</figcaption></figure>
+    </div>
+    <div class="text-center mt-5"><a href="{% url 'book' %}" class="btn btn-glow magnetic">Book Your Appointment</a></div>
+  </div>
+</section>
+{% endblock %}

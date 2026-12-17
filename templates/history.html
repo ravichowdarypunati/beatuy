@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings | Glow Beauty Studio{% endblock %}
+{% block content %}
+<section class="page-head"><div class="container"><span class="eyebrow">Booking history</span><h1>My <em>Bookings</em></h1></div></section>
+<section class="section section-cream pt-5">
+  <div class="container" style="max-width:820px">
+    <form method="get" class="search-bar mb-4">
+      <i class="fa-solid fa-mobile-screen"></i>
+      <input type="text" name="mobile_number" value="{{ request.GET.mobile_number }}" placeholder="Enter the mobile number used for booking" inputmode="numeric">
+      <button class="btn btn-glow btn-sm" type="submit">Find</button>
+    </form>
+    {% for e in form.mobile_number.errors %}<div class="field-error mb-3">{{ e }}</div>{% endfor %}
+
+    {% if bookings is not None %}
+      {% for b in bookings %}
+      <div class="history-card tilt" data-tilt>
+        <div>
+          <span class="status status-{{ b.booking_status|lower }}">{{ b.booking_status }}</span>
+          <h5>{{ b.service.service_name }}</h5>
+          <p><i class="fa-regular fa-calendar"></i> {{ b.booking_date|date:"d M Y" }} &middot; {{ b.booking_time|time:"h:i A" }}</p>
+          <small>Ref: <b>{{ b.booking_reference }}</b></small>
+        </div>
+        {% if b.booking_status == 'Pending' or b.booking_status == 'Confirmed' %}
+        <form method="post" action="{% url 'cancel_booking' b.booking_reference %}" onsubmit="return confirm('Cancel this appointment?');">
+          {% csrf_token %}
+          <input type="hidden" name="mobile_number" value="{{ searched }}">
+          <button class="btn btn-outline-dark-glow btn-sm" type="submit">Cancel</button>
+        </form>
+        {% endif %}
+      </div>
+      {% empty %}
+      <p class="text-center py-4">No bookings found for {{ searched }}.</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

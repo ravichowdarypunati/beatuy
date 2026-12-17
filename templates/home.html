@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<!-- HOME PAGE: hero with falling products, featured services, links to the other pages -->
+<section class="hero" id="hero">
+  <canvas id="physics-canvas" data-static="{% static 'images/products/' %}"></canvas>
+  <div class="hero-vignette"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow">Glow Beauty Studio &middot; Your Beauty, Our Passion.</span>
+    <h1>Enhance Your Beauty,<br><em>Celebrate Yourself</em></h1>
+    <p class="lead">Experience premium beauty care and relaxation with our professional beauty experts.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="{% url 'book' %}" class="btn btn-glow btn-lg magnetic">Book Your Appointment</a>
+      <a href="{% url 'services' %}" class="btn btn-outline-glow btn-lg magnetic">Explore Our Services</a>
+    </div>
+    <div class="hero-hint"><i class="fa-regular fa-hand-pointer"></i> Touch, drag &amp; throw the products. On phones, tilt your device.</div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="eyebrow dark">Popular Treatments</span>
+      <h2 class="section-title">Loved by our <em>clients</em></h2>
+    </div>
+    <div class="row g-4">
+      {% for s in services %}{% include '_service_card.html' %}{% empty %}
+      <p class="text-center">No services yet. Run <code>python manage.py seed_services</code>.</p>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-5"><a href="{% url 'services' %}" class="btn btn-glow magnetic">View All Services <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
+  </div>
+</section>
+
+<section class="section pt-0 section-cream">
+  <div class="container">
+    <div class="row g-4 cta-tiles">
+      <div class="col-md-4"><a href="{% url 'about' %}"><i class="fa-solid fa-heart"></i><h4>About Us</h4><p>Meet the studio and why clients trust us.</p></a></div>
+      <div class="col-md-4"><a href="{% url 'gallery' %}"><i class="fa-regular fa-images"></i><h4>Gallery</h4><p>A glimpse of our work and salon.</p></a></div>
+      <div class="col-md-4"><a href="{% url 'contact' %}"><i class="fa-solid fa-location-dot"></i><h4>Contact Us</h4><p>Address, hours and a quick message.</p></a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script src="{% static 'js/physics.js' %}"></script>
+{% endblock %}
